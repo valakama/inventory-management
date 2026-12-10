@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -112,6 +113,17 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submittedOrders: {
+      title: 'Submitted Orders',
+      empty: 'No restocking orders submitted yet.',
+      loadError: 'Failed to load submitted orders: {message}',
+      days: '{count} days',
+      table: {
+        submittedOn: 'Submitted',
+        leadTime: 'Lead Time',
+        totalCost: 'Total Cost'
+      }
+    },
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -188,6 +200,38 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Set a budget and restock the items with the strongest forecasted demand growth',
+    budget: 'Available budget',
+    summary: {
+      spent: 'Order total',
+      remaining: 'Remaining budget',
+      items: 'Items to order',
+      leadTime: 'Delivery lead time'
+    },
+    days: '{count} days',
+    recommended: 'Recommended items',
+    table: {
+      sku: 'SKU',
+      item: 'Item Name',
+      trend: 'Trend',
+      growth: 'Demand Growth',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost',
+      lineCost: 'Cost',
+      leadTime: 'Lead Time'
+    },
+    empty: 'This budget is too low to restock any item. Increase it to see recommendations.',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    success: 'Order {number} submitted. Expected delivery in {days} days.',
+    viewOrders: 'View in Orders',
+    submitError: 'Failed to submit the order: {message}',
+    loadError: 'Failed to load recommendations: {message}'
+  },
+
   // Filters
   filters: {
     timePeriod: 'Time Period',
@@ -204,6 +248,7 @@ export default {
     shipped: 'Shipped',
     processing: 'Processing',
     backordered: 'Backordered',
+    submitted: 'Submitted',
     inStock: 'In Stock',
     lowStock: 'Low Stock',
     adequate: 'Adequate'
