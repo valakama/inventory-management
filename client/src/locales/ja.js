@@ -405,6 +405,22 @@ export default {
     selectLanguage: '言語を選択'
   },
 
+  // Mascot easter egg
+  mascot: {
+    name: 'Claude',
+    showLabel: '在庫を数えるClaudeを呼ぶ',
+    hideLabel: 'Claudeを帰す',
+    mascotLabel: 'Claude',
+    lines: {
+      one: 'パレットを二回数えました。結果は「たくさん」のままです。',
+      two: 'バックログとは話し合い中です。あまり進んでいません。',
+      three: '補充のコツ：棚が空になる前に発注しましょう。',
+      four: '倉庫を監査していたら、倉庫にも監査されました。',
+      five: '在庫ゼロは、いちばん数えやすい数字です。',
+      six: 'ボルトを1万本も発注した人がいます。その意気込み、尊敬します。'
+    }
+  },
+
   // Common
   common: {
     loading: '読み込み中...',
