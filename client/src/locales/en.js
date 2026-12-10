@@ -8,6 +8,9 @@ export default {
     demandForecast: 'Demand Forecast',
     restocking: 'Restocking',
     reports: 'Reports',
+    menu: 'Navigation menu',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },

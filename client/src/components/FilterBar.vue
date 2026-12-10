@@ -191,4 +191,51 @@ export default {
   width: 18px;
   height: 18px;
 }
+
+/* Small screens: 2-column grid, full-width reset button. Not sticky: the stacked filters would eat too much of the viewport. */
+@media (max-width: 900px) {
+  .filters-bar {
+    position: static;
+  }
+
+  .filters-container {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 1rem;
+    gap: 0.75rem;
+  }
+
+  .filters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.75rem;
+  }
+
+  .filter-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .filter-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    /* 16px avoids the iOS Safari zoom-on-focus */
+    font-size: 1rem;
+  }
+
+  .reset-filters-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filters-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 </style>

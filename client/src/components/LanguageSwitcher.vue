@@ -180,4 +180,16 @@ const selectLanguage = (locale) => {
   color: #2563eb;
   flex-shrink: 0;
 }
+
+/* Small screens: keep only the icon/avatar visible, the text stays available to screen readers */
+@media (max-width: 640px) {
+  .language-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
 </style>

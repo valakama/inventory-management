@@ -172,6 +172,7 @@ const handleLogout = () => {
   top: calc(100% + 0.5rem);
   right: 0;
   min-width: 280px;
+  max-width: calc(100vw - 1.5rem);
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
@@ -277,5 +278,17 @@ const handleLogout = () => {
   border-radius: 12px;
   min-width: 20px;
   text-align: center;
+}
+
+/* Small screens: keep only the icon/avatar visible, the text stays available to screen readers */
+@media (max-width: 640px) {
+  .profile-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
 </style>
