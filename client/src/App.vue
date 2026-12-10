@@ -54,6 +54,8 @@
       @delete-task="deleteTask"
       @toggle-task="toggleTask"
     />
+
+    <ClaudeMascot />
   </div>
 </template>
 
@@ -67,6 +69,7 @@ import ProfileMenu from './components/ProfileMenu.vue'
 import ProfileDetailsModal from './components/ProfileDetailsModal.vue'
 import TasksModal from './components/TasksModal.vue'
 import LanguageSwitcher from './components/LanguageSwitcher.vue'
+import ClaudeMascot from './components/ClaudeMascot.vue'
 
 export default {
   name: 'App',
@@ -75,7 +78,8 @@ export default {
     ProfileMenu,
     ProfileDetailsModal,
     TasksModal,
-    LanguageSwitcher
+    LanguageSwitcher,
+    ClaudeMascot
   },
   setup() {
     const { currentUser } = useAuth()

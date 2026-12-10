@@ -405,6 +405,22 @@ export default {
     selectLanguage: 'Select Language'
   },
 
+  // Mascot easter egg
+  mascot: {
+    name: 'Claude',
+    showLabel: 'Call Claude the stock-counting critter',
+    hideLabel: 'Send Claude away',
+    mascotLabel: 'Claude',
+    lines: {
+      one: 'I counted the pallets twice. They still add up to "a lot".',
+      two: 'The backlog and I are on speaking terms. It is not going well.',
+      three: 'Restocking tip: reorder before the shelf is empty, not after.',
+      four: 'I audited the warehouse. The warehouse audited me back.',
+      five: 'Zero units on hand is a very easy number to count.',
+      six: 'Somebody ordered 10,000 bolts. I respect the ambition.'
+    }
+  },
+
   // Common
   common: {
     loading: 'Loading...',
