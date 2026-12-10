@@ -476,4 +476,15 @@ export default {
   border-radius: 8px;
   margin: 1rem 0;
 }
+
+/* Charts with ~12 bars need room: keep a minimum width and scroll sideways on narrow screens */
+@media (max-width: 900px) {
+  .chart-container {
+    overflow-x: auto;
+  }
+
+  .bar-chart {
+    min-width: 560px;
+  }
+}
 </style>

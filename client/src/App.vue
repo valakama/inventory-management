@@ -6,7 +6,7 @@
           <h1>{{ t('nav.companyName') }}</h1>
           <span class="subtitle">{{ t('nav.subtitle') }}</span>
         </div>
-        <nav class="nav-tabs">
+        <nav id="primary-nav" ref="navRef" class="nav-tabs" :class="{ open: menuOpen }" :aria-label="t('nav.menu')" @click="closeMenu">
           <router-link to="/" :class="{ active: $route.path === '/' }">
             {{ t('nav.overview') }}
           </router-link>
@@ -34,6 +34,22 @@
           @show-profile-details="showProfileDetails = true"
           @show-tasks="showTasks = true"
         />
+        <button
+          ref="menuButtonRef"
+          type="button"
+          class="nav-toggle"
+          :aria-label="menuOpen ? t('nav.closeMenu') : t('nav.openMenu')"
+          :aria-expanded="menuOpen ? 'true' : 'false'"
+          aria-controls="primary-nav"
+          @click.stop="menuOpen = !menuOpen"
+        >
+          <svg v-if="!menuOpen" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg v-else viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
       </div>
     </header>
     <FilterBar />
@@ -60,7 +76,8 @@
 </template>
 
 <script>
-import { ref, onMounted, computed } from 'vue'
+import { ref, watch, onMounted, onBeforeUnmount, computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { api } from './api'
 import { useAuth } from './composables/useAuth'
 import { useI18n } from './composables/useI18n'
@@ -87,6 +104,47 @@ export default {
     const showProfileDetails = ref(false)
     const showTasks = ref(false)
     const apiTasks = ref([])
+
+    // Mobile nav menu (hamburger). Must match the NAV_BREAKPOINT media query in the style block.
+    const NAV_BREAKPOINT = '(max-width: 1360px)'
+    const menuOpen = ref(false)
+    const navRef = ref(null)
+    const menuButtonRef = ref(null)
+    const route = useRoute()
+    let mql = null
+
+    const closeMenu = () => { menuOpen.value = false }
+
+    const onDocClick = (e) => {
+      if (!menuOpen.value) return
+      if (navRef.value?.contains(e.target) || menuButtonRef.value?.contains(e.target)) return
+      closeMenu()
+    }
+
+    const onKeydown = (e) => {
+      if (e.key === 'Escape' && menuOpen.value) {
+        closeMenu()
+        menuButtonRef.value?.focus()
+      }
+    }
+
+    // Close when the viewport grows back to the desktop layout
+    const onBreakpointChange = (e) => { if (!e.matches) closeMenu() }
+
+    watch(() => route.fullPath, closeMenu)
+
+    onMounted(() => {
+      document.addEventListener('click', onDocClick)
+      document.addEventListener('keydown', onKeydown)
+      mql = window.matchMedia(NAV_BREAKPOINT)
+      mql.addEventListener('change', onBreakpointChange)
+    })
+
+    onBeforeUnmount(() => {
+      document.removeEventListener('click', onDocClick)
+      document.removeEventListener('keydown', onKeydown)
+      mql?.removeEventListener('change', onBreakpointChange)
+    })
 
     // Merge mock tasks from currentUser with API tasks
     const tasks = computed(() => {
@@ -157,6 +215,10 @@ export default {
 
     return {
       t,
+      menuOpen,
+      navRef,
+      menuButtonRef,
+      closeMenu,
       showProfileDetails,
       showTasks,
       tasks,
@@ -271,6 +333,125 @@ body {
   right: 0;
   height: 2px;
   background: #2563eb;
+}
+
+.nav-tabs a:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+/*
+ * Collapsed nav. 1360px is where the 7 links stop fitting on one line
+ * (measured: English needs ~1350px, Japanese ~1300px; below that the page scrolls sideways).
+ * Keep in sync with NAV_BREAKPOINT in the script.
+ */
+@media (max-width: 1360px) {
+  .nav-container {
+    padding: 0 1rem;
+    gap: 0.5rem;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-container > .language-switcher {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .nav-container > .nav-tabs {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem 1rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
+    max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    /* visibility keeps the hidden links out of the tab order */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+
+  .nav-container > .nav-tabs.open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+  }
+
+  .nav-tabs a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1rem;
+    font-size: 1rem;
+  }
+
+  /* Active marker becomes a left bar instead of the bottom underline */
+  .nav-tabs a.active::after {
+    top: 0;
+    bottom: 0;
+    right: auto;
+    width: 3px;
+    height: auto;
+    border-radius: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-container > .nav-tabs,
+  .nav-container > .nav-tabs.open {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .subtitle {
+    display: none;
+  }
+
+  .nav-container {
+    padding: 0 0.75rem;
+  }
+
+  .logo h1 {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .logo {
+    min-width: 0;
+  }
 }
 
 .main-content {
@@ -489,5 +670,51 @@ tbody tr:hover {
   border-radius: 8px;
   margin: 1rem 0;
   font-size: 0.938rem;
+}
+
+/* Shared responsive rules. Max-width queries, same style as the nav/filter breakpoints. */
+.card {
+  /* let cards shrink inside grids instead of stretching the page to their widest table/chart */
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    padding: 1rem;
+  }
+
+  .page-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .card-header {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1rem;
+  }
+
+  .stat-value {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1rem;
+  }
+
+  /* Wide tables scroll sideways inside their card, columns stay visible */
+  .table-container table {
+    min-width: 640px;
+  }
+
+  th,
+  td {
+    white-space: nowrap;
+  }
 }
 </style>

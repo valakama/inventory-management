@@ -1270,4 +1270,31 @@ export default {
   transform: translateY(-1px);
   box-shadow: 0 2px 4px rgba(100, 116, 139, 0.3);
 }
+
+@media (max-width: 900px) {
+  /* minmax(0, ...) so wide tables scroll inside their card instead of widening the grid */
+  .charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .order-health-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .donut-chart {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .h-bar-label {
+    width: 90px;
+    min-width: 90px;
+  }
+
+  .kpi-value {
+    font-size: 1.75rem;
+  }
+}
 </style>

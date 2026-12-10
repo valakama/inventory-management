@@ -849,4 +849,31 @@ export default {
 .text-right {
   text-align: right;
 }
+
+/* Charts with ~12 bars need room: keep a minimum width and scroll sideways on narrow screens */
+@media (max-width: 900px) {
+  .chart-legend {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .chart-container {
+    overflow-x: auto;
+  }
+
+  .bar-chart {
+    min-width: 560px;
+  }
+}
+
+@media (max-width: 640px) {
+  .two-column-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats-grid-finance {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
 </style>

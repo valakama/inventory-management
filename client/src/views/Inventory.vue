@@ -336,4 +336,22 @@ export default {
 .clickable-row:hover {
   background: #eff6ff !important;
 }
+
+@media (max-width: 640px) {
+  .card-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .search-box {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .search-input {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+}
 </style>
